@@ -31,7 +31,21 @@ jobs:
         run: |
           unzip -q Informatica_Facil_Android_Com_Gerador_APK.zip -d extracted
           PROJECT_DIR=$(find extracted -name settings.gradle -printf '%h\n' | head -n 1)
-          gradle -p "$PROJECT_DIR" assembleDebug
+
+          cat > "$RUNNER_TEMP/java17.init.gradle" <<'EOF'
+          import org.gradle.api.tasks.compile.JavaCompile
+
+          gradle.projectsEvaluated {
+              allprojects {
+                  tasks.withType(JavaCompile).configureEach {
+                      sourceCompatibility = '17'
+                      targetCompatibility = '17'
+                  }
+              }
+          }
+          EOF
+
+          gradle -I "$RUNNER_TEMP/java17.init.gradle" -p "$PROJECT_DIR" assembleDebug
 
       - name: Disponibilizar APK
         uses: actions/upload-artifact@v4
