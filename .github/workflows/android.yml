@@ -58,7 +58,10 @@ jobs:
           gradle -I "$RUNNER_TEMP/java17.init.gradle" -p "$PROJECT_DIR" assembleRelease
 
           mkdir -p entrega
-          cp "$(find extracted -path '*/app/build/outputs/apk/release/app-release.apk' | head -n 1)" entrega/Informatica-Facil.apk
+APK_PATH=$(find "$PROJECT_DIR" -type f -name '*.apk' | head -n 1)
+echo "APK encontrado: $APK_PATH"
+test -n "$APK_PATH"
+cp "$APK_PATH" entrega/Informatica-Facil.apk
 
       - name: Disponibilizar APK assinado
         uses: actions/upload-artifact@v4
