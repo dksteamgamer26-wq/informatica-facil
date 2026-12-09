@@ -29,7 +29,7 @@ jobs:
 
       - name: Extrair e compilar aplicativo
         run: |
-          unzip -q Informatica_Facil_Android_Com_Gerador_APK.zip -d extracted
+          unzip -q 'Informatica_Facil_Android_Com_Gerador_APK(1).zip' -d extracted
           PROJECT_DIR=$(find extracted -name settings.gradle -printf '%h\n' | head -n 1)
 
           cat > "$RUNNER_TEMP/java17.init.gradle" <<'EOF'
