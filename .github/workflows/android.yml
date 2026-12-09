@@ -41,7 +41,24 @@ jobs:
           printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/informatica-facil.jks"
 
           export ANDROID_KEYSTORE_FILE="$RUNNER_TEMP/informatica-facil.jks"
+          cat >> "$PROJECT_DIR/app/build.gradle" <<'EOF'
 
+          android {
+          signingConfigs {
+          release {
+            storeFile file(System.getenv('ANDROID_KEYSTORE_FILE'))
+            storePassword System.getenv('ANDROID_KEYSTORE_PASSWORD')
+            keyAlias System.getenv('ANDROID_KEY_ALIAS')
+            keyPassword System.getenv('ANDROID_KEY_PASSWORD')
+          }
+          }
+          buildTypes {
+          release {
+            signingConfig signingConfigs.release
+          }
+          }
+          }
+          EOF
           cat > "$RUNNER_TEMP/java17.init.gradle" <<'EOF'
           import org.gradle.api.tasks.compile.JavaCompile
 
